@@ -55,4 +55,17 @@ python benchmark.py --sizes 10000 100000 1000000 --repeats 5
 
 O benchmark compara o mesmo processamento sem instrumentação persistente e com monitoramento por lote, incluindo duas transações SQLite e logs JSON locais. Usa aquecimento, cinco repetições, ordem alternada, arquivos temporários independentes e verificação dos resultados esperados. A inicialização do banco e consulta final de indicadores ficam fora da medição. O objetivo é medir o custo incremental da instrumentação, não comparar mecanismos de processamento distribuído.
 
-Resultados serão incorporados após validação.
+## Resultados da validação
+
+Cinco testes funcionais aprovados e 30 medições concluídas no [GitHub Actions](https://github.com/KetlenGeo/data-pipeline-observability/actions/runs/46542527499), commit `aa41d6e2d6d9f796b2923b777a5eb8664a33bbe1`. Ambiente Linux, Python 3.12.16 e SQLite 3.46.1, lotes de mil registros.
+
+| Registros | Sem monitoramento (s) | Com monitoramento (s) | Custo adicional |
+| ---: | ---: | ---: | ---: |
+| 10000 | 0.0222 | 0.0242 | 9.14% |
+| 100000 | 0.2232 | 0.2238 | 0.28% |
+| 1000000 | 2.1324 | 2.2236 | 4.28% |
+
+No maior cenário, a instrumentação acrescentou aproximadamente 91 ms à mediana e registrou corretamente 980 mil pedidos aceitos e 20 mil rejeitados. Os resultados variam conforme ambiente e carga; a amostra de 10 mil inclui uma observação atípica, preservada nos dados brutos. Não há extrapolação para clusters ou infraestrutura remota.
+
+[Medições originais](benchmarks/resultados.jsonl).
+
