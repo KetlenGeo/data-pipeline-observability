@@ -69,3 +69,7 @@ No maior cenário, a instrumentação acrescentou aproximadamente 91 ms à media
 
 [Medições originais](benchmarks/resultados.jsonl).
 
+
+## Revisão de qualidade de código
+
+A revisão funcional com Ruff e cobertura de testes foi concluída no [GitHub Actions](https://github.com/KetlenGeo/data-pipeline-observability/actions/runs/46547239995). Cobertura de linhas observada na revisão: 98%. A cobertura não comprova ausência de defeitos. A validação automática executa testes e análise estática em alterações de código; verificações de segurança e benchmarks podem ser acionadas manualmente em Actions. Os resultados históricos permanecem associados aos commits e ambientes originais.
